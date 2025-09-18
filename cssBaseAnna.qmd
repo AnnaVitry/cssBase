@@ -1,0 +1,232 @@
+---
+title: "Introduction à CSS "
+author: "Anna"
+format:
+  revealjs:
+    theme: solarized
+    slide-number: true
+    transition: fade
+    incremental: true
+    code-overflow: wrap
+    code-line-numbers: true
+    embed-resources: true
+execute:
+  echo: true
+
+---
+
+# Qu'est-ce que le CSS ?
+
+- **CSS** = Cascading Style Sheets  
+- Langage de style qui décrit la présentation d’un document HTML  
+- Permet de séparer le **contenu** (HTML) de la mise en **forme** (CSS)
+
+---
+
+# Pourquoi utiliser CSS ?
+
+- Changer les couleurs, polices, tailles
+- Créer des mises en page responsives
+- Améliorer l’accessibilité et l’esthétique
+- Réutiliser des styles à travers plusieurs pages
+
+---
+
+# Syntaxe de base
+
+```css
+sélecteur {
+  propriété: valeur;
+}
+```
+Example:
+```css
+p {
+ color: blue;
+ font-size: 16px;
+ }
+```
+
+---
+
+# Les Selecteurs
+
+- Par **balise**: `p { ... }`             
+<small>Le CSS affectera toutes les balises paragraphe `<p>`</small>
+
+- Par **classe** : `.ma-classe { ... }`
+<small>Peut s'appliquer à toutes les balises, fléxible et  réutilisable</small>
+
+- Par **id** : `#mon-id { ... }`
+<small>En soit la même chose que classe, mais pour cibler des éléments unique (souvent pour du JS ou aux ancres. Rarement pour le style)</small>
+
+- **Combinés** : `div p { ... }`  
+  <small>Affectera tous les `<p>` dans une `<div>`</small>
+
+---
+
+# Example de Selecteurs
+
+## HTML
+HTML :
+```html
+<p>Par défaut</p>
+<p class="special">Avec une classe</p>
+<p id="unique">Avec un id</p>
+<div>
+  <p>Paragraphe dans un div</p>
+</div>
+```
+## CSS
+CSS:
+```css
+p {
+  color: blue;
+}
+
+.special {
+  font-weight: bold;
+  color: red;
+}
+
+#unique {
+  text-decoration: underline;
+}
+
+div p {
+  background-color: lightyellow;
+}
+```
+
+---
+
+# Les propriétés principales
+
+- **Couleurs**: color, background-color
+- **Texte**: font-family, font-size, font-weight
+- **Boîte** (Box Model): margin, padding, border
+- **Disposition**: display, flex, grid, position
+
+---
+
+# Le modèle de boîte (Box Model)
+
+1. `content`
+2. `padding`
+3. `border`
+4. `margin`
+
+---
+
+# Bonnes pratiques
+
+- Toujour séparer HTML et CSS (fichier `.css`)
+- Utiliser des classes plutôt que des ID's pour le style
+- Privilégier un style cohérent et réutilisable
+- Penser au **responsive design**
+- Si votre CSS n'apparait pas en ligne: vider le cache ;)
+
+---
+
+# Petites astuces et mauvaises pratiques
+
+
+## ✅ Astuces utiles
+
+- **Préfixes navigateurs** (encore visibles dans du vieux code) :  
+  ```css
+  .box {
+    -webkit-border-radius: 10px; /* Chrome, Safari */
+    -moz-border-radius: 10px;    /* Firefox */
+    border-radius: 10px;         /* Standard */
+  }
+    ```
+<small>
+
+- Pour être sûre que les propriétées CSS soient supportée par le navigateurs (Chrome, Firefox, Safari, Edge, etc.) qui peut différer selon l'utilisateur   
+
+- Tu peux vérifier si tes propriétés CSS sont supportées en amont:
+    - Spécifications W3C / WHATWG: Documentation officielle des standards du web, source la plus fiable, mais indigeste.
+    - [**Can I Use**](https://caniuse.com/)  
+    - [**MDN Web Docs**](https://developer.mozilla.org/fr/)
+    </small>
+
+## ❌ Mauvaises pratiques (mais sympa quand même)
+
+- Abuser de **`!impotant`**:
+  ```css
+  p {
+  color: red !important; /* Overide si un autre p color existe ailleur*/
+  }
+  ```
+- À réserver uniquement pour corriger un bug ponctuel.
+
+---
+
+# Les extensions de Bootstrap CSS
+
+## Qu'est-ce que Bootstrap ?
+- **Bootstrap** est un **framework CSS et JS** créé par Twitter en 2011.  
+- Il sert à **accélérer le développement web responsive**.  
+- Tu utilises des **classes toutes prêtes** au lieu d’écrire ton CSS à la main.
+
+---
+
+## Framework principal
+- [**Bootstrap**](https://getbootstrap.com/)  
+  → Framework CSS/JS d’origine (v5.3+).
+
+---
+
+## Extensions populaires
+- **Bootstrap Social** → boutons stylés pour Facebook, Twitter, GitHub, etc.  
+- **Bootstrap Icons** → pack officiel d’icônes.  
+- **Bootstrap Select** → améliore les `<select>` en style Bootstrap.  
+- **Bootstrap Datepicker / Timepicker** → champs calendrier/heure stylés.  
+- **Bootstrap Table** → tableaux avec pagination, tri, etc.  
+- **Bootstrap Tags Input** → champs de saisie avec tags.
+
+---
+
+## Thèmes et distributions
+- **[Bootswatch](https://bootswatch.com/)** → collection de thèmes gratuits.  
+- **MDBootstrap (Material Design for Bootstrap)** → design basé sur Google Material.  
+- **Flatly, Cosmo, Lumen, Darkly…** (via Bootswatch).
+
+---
+
+## Intégrations front-end
+- **React-Bootstrap** → composants React basés sur Bootstrap.  
+- **NG-Bootstrap** → intégration Angular.  
+- **BootstrapVue** → intégration Vue.js.
+
+---
+
+## ✅ En résumé Pour Bootstrap
+- **Bootstrap** → la base.   
+- **Plugins** → Social, Select, Datepicker, etc.  
+- **Intégrations** → React, Angular, Vue.  
+- **MDBootstrap** → un dérivé très populaire avec Material Design.
+
+---
+
+# Ressources utiles CSS
+
+- [**MDN Web Docs – CSS**](https://developer.mozilla.org/fr/docs/Web/CSS)  
+  La référence officielle pour comprendre chaque propriété.
+
+- [**CSS Tricks**](https://css-tricks.com/)  
+  Articles et astuces pour progresser en CSS.
+
+- [**Flexbox Froggy**](https://flexboxfroggy.com/) 🐸  
+  Jeu interactif pour apprendre **Flexbox**.
+
+- [**Grid Garden**](https://cssgridgarden.com/) 🌱  
+  Jeu interactif pour apprendre **CSS Grid**.
+
+- ChatGPT 🤖💬
+
+---
+
+# 🦋 That's all Folks! 🦋
+<small>by Anna.</small>
