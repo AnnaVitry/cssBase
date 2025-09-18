@@ -9,7 +9,7 @@ format:
     incremental: true
     code-overflow: wrap
     code-line-numbers: true
-    embed-resources: true
+    # embed-resources: true # put all the _files in the .html
 execute:
   echo: true
 
